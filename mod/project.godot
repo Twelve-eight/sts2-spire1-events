@@ -1,0 +1,20 @@
+config_version=5
+
+[application]
+config/name="Spire1Events"
+config/features=PackedStringArray("4.5", "C#", "Mobile")
+
+[dotnet]
+project/assembly_name="Spire1Events"
+
+[rendering]
+renderer/rendering_method="mobile"
+
+[importer_defaults]
+texture={
+"compress/mode": 0,
+"mipmaps/generate": false,
+"process/premult_alpha": false,
+"process/size_limit": 0,
+"detect_3d/compress_to": 0
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "Spire1Events.ArtImport.v2",
+  "assets": [
+    { "role": "event:Addict", "entry": "images/events/addict.jpg", "pack": "images/events/addict.png", "conversion": "jpeg-to-png" },
+    { "role": "event:BackToBasics", "entry": "images/events/backToBasics.jpg", "pack": "images/events/backToBasics.png", "conversion": "jpeg-to-png" },
+    { "role": "event:DrugDealer", "entry": "images/events/drugDealer.jpg", "pack": "images/events/drugDealer.png", "conversion": "jpeg-to-png" },
+    { "role": "event:FountainOfCurseRemoval", "entry": "images/events/fountain.jpg", "pack": "images/events/fountain.png", "conversion": "jpeg-to-png" },
+    { "role": "event:NoteForYourself", "entry": "images/events/selfNote.jpg", "pack": "images/events/selfNote.png", "conversion": "jpeg-to-png" },
+    { "role": "event:FaceTrader", "entry": "images/events/facelessTrader.jpg", "pack": "images/events/facelessTrader.png", "conversion": "jpeg-to-png" },
+    { "role": "card:JAX:inspect", "entry": "images/1024Portraits/colorless/skill/jax.png", "pack": "images/card_portraits/jax.png", "conversion": "copy" },
+    { "role": "relic:MutagenicStrength:icon", "entry": "images/relics/mutagen.png", "pack": "images/relics/mutagen.png", "conversion": "copy" },
+    { "role": "relic:MutagenicStrength:outline", "entry": "images/relics/outline/mutagen.png", "pack": "images/relics/outline/mutagen.png", "conversion": "copy" },
+    { "role": "relic:MutagenicStrength:large", "entry": "images/largeRelics/mutagen.png", "pack": "images/largeRelics/mutagen.png", "conversion": "copy" },
+    { "role": "sound:EVENT_ANCIENT", "entry": "audio/sound/STS_SFX_AncientWriting_v1.ogg", "pack": "audio/sound/STS_SFX_AncientWriting_v1.ogg", "conversion": "copy-audio" },
+    { "role": "sound:EVENT_FOUNTAIN", "entry": "audio/sound/STS_SFX_CursedTome_v1.ogg", "pack": "audio/sound/STS_SFX_CursedTome_v1.ogg", "conversion": "copy-audio" },
+    { "role": "sound:SHRINE", "entry": "audio/music/STS_Shrine_NewMix_v1.ogg", "pack": "audio/music/STS_Shrine_NewMix_v1.ogg", "conversion": "copy-audio" }
+  ],
+  "powerAtlas": "powers/powers.atlas",
+  "cardAtlas": "cards/cards.atlas"
+}

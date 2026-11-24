@@ -1,0 +1,33 @@
+"workshopitem"
+{
+	"appid"		"2868840"
+	"contentfolder"		"G:\\omp works\\Sts\\sts2-spire1-events\\workshop\\content"
+	"previewfile"		"G:\\omp works\\Sts\\sts2-spire1-events\\workshop\\preview.png"
+	"visibility"		"0"
+	"title"		"一代事件 (Spire1Events)"
+	"description"		"[h1]一代事件 / Spire1Events[/h1]
+
+[b]独立一代事件包[/b] -- 将初代杀戮尖塔的 6 个经典事件作为独立模组移植到杀戮尖塔 2, 无需依赖角色主体包即可游玩.
+[i]Six standalone Slay the Spire 1 classic events ported to Slay the Spire 2, usable independently of the Spire1 character mod.[/i]
+
+[hr]
+
+[h2]包含事件 / Events included[/h2]
+
+[list]
+[*][b]瘾君子 (Addict)[/b] -- 支付金币换取随机遗物或遭袭
+[*][b]返璞归真 (Back to Basics)[/b] -- 优雅删除卡牌或简洁强化全部基础打击与防御
+[*][b]药贩子 (Drug Dealer)[/b] -- 摄取突变牌、转变卡牌或获取突变剂 (Mutagenic Strength) / 药剂师卡牌 (J.A.X.)
+[*][b]祛咒之泉 (Fountain of Curse Removal)[/b] -- 当牌组中含有非固有诅咒时移除所有可移除诅咒
+[*][b]写给自己的便条 (Note for Yourself)[/b] -- 跨局保存并交换一张卡牌 (使用独立的模组便条存档槽, 安全隔离且支持断线/读档)
+[*][b]变脸商人 (Face Trader)[/b] -- 当已安装且启用 Spire1 五件面具遗物时自动接入, 否则安全隐藏
+[/list]
+
+[h2]前置依赖 / Requirements[/h2]
+
+[list]
+[*][b]必须[/b]:[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url]
+[*][b]可选配套[/b]:[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3799031900]杀戮尖塔一代角色 (Spire1)[/url](启用变脸商人面具遗物) 与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747537811]Act 4 Heart[/url](第三幕尖塔之心事件)
+[/list]"
+	"changenote"		"v1.0.0: 首次公开工坊发布, 适配游戏版本 v0.113.1 与 BaseLib 3.4.8."
+}

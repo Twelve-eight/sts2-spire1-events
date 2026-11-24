@@ -1,0 +1,5 @@
+{
+  "SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER.title": "失去力量",
+  "SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER.description": "在你的回合结束时，失去 {Amount} 点[gold]力量[/gold]。",
+  "SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER.smartDescription": "在你的回合结束时，失去 {Amount} 点[gold]力量[/gold]。"
+}

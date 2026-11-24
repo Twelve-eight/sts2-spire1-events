@@ -1,0 +1,5 @@
+{
+  "SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER.title": "Lose Strength",
+  "SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER.description": "At the end of your turn, lose {Amount} [gold]Strength[/gold].",
+  "SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER.smartDescription": "At the end of your turn, lose {Amount} [gold]Strength[/gold]."
+}

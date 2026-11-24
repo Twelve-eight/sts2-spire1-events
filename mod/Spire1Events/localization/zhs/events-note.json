@@ -1,0 +1,20 @@
+{
+  "SPIRE1-NOTE_FOR_YOURSELF.startContextChanged.title": "选角状态已改变",
+  "SPIRE1-NOTE_FOR_YOURSELF.startContextChanged.body": "准备对局期间，选角状态发生了变化。本次出发已取消，请返回后重新选择角色。原存档未被覆盖。",
+  "SPIRE1-NOTE_FOR_YOURSELF.title": "留给自己的讯息",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.INITIAL.description": "一根柱子上的一块松动砖块吸引了你的注意。",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.INITIAL.options.CONTINUE.title": "【继续】",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.INITIAL.options.CONTINUE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.description": "你在里面找到了一张折起来的纸条和一张牌。纸条上写着：\"高塔之心在等待。\"这是你自己的笔迹。",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.TAKE_AND_GIVE.title": "【取之与之】获得 {Card} 并存放一张牌。",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.TAKE_AND_GIVE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.IGNORE.title": "【无视】",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.IGNORE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.DONE.description": "这究竟是怎么回事？",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.UNAVAILABLE.description": "纸条中的牌暂时无法交换。它仍留在原处。",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.UNAVAILABLE.options.LEAVE.title": "【离开】",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.UNAVAILABLE.options.LEAVE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.selectionScreenPrompt": "选择一张牌存放。",
+  "SPIRE1-NOTE_FOR_YOURSELF.newRunBlocked.title": "讯息存档尚未确认",
+  "SPIRE1-NOTE_FOR_YOURSELF.newRunBlocked.body": "暂时无法确认此前的讯息交换已完成。请先继续原对局完成恢复；若涉及其他玩家，请让原玩家重连确认。原存档会保留，你可以返回或稍后重试。"
+}

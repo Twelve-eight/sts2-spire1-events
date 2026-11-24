@@ -1,0 +1,22 @@
+{
+  "SPIRE1-SPIRE_HEART.title": "Spire Heart",
+  "SPIRE1-SPIRE_HEART.pages.INITIAL.description": "Tu-thump ... tu-thump ... tu-thump ... A deep pulsing dread can be felt throughout the room... Is this the heart of the Spire? The source of this evil?",
+  "SPIRE1-SPIRE_HEART.pages.INITIAL.options.CONTINUE.title": "Continue",
+  "SPIRE1-SPIRE_HEART.pages.INITIAL.options.CONTINUE.description": "",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_BLADE.description": "You ready your blade...",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_DAGGERS.description": "You prepare your daggers...",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_CORE.description": "You charge your core to its maximum...",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_STAFF.description": "You prime your staff with divine energy...",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_OTHER.description": "You prepare to strike...",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE.options.ATTACK.title": "Attack",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE.options.ATTACK.description": "???",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_2.description": "You deal !HeartScore! damage! The heart squirms and bleeds ...but is ultimately still pounding. Are your mightiest attacks not enough?",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_2.options.CONTINUE_AFTER_ATTACK.title": "Continue",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_2.options.CONTINUE_AFTER_ATTACK.description": "",
+  "SPIRE1-SPIRE_HEART.pages.DEATH.description": "You ask yourself, \"Have I been here before?\" You feel that you have dealt a total of !HeartPersonalTotal! damage to the heart. The heart pulses louder and louder as your consciousness fades...",
+  "SPIRE1-SPIRE_HEART.pages.DEATH.options.SLEEP.title": "Sleep",
+  "SPIRE1-SPIRE_HEART.pages.DEATH.options.SLEEP.description": "",
+  "SPIRE1-SPIRE_HEART.pages.DOOR.description": "You ask yourself, \"Have I been here before?\" The heart pulses louder and louder as your consciousness begins to fade... A sudden burst of energy emanates from inside you, jolting you awake. The heart retreats upwards! A large door is revealed in its place.",
+  "SPIRE1-SPIRE_HEART.pages.DOOR.options.APPROACH_DOOR.title": "Approach Door",
+  "SPIRE1-SPIRE_HEART.pages.DOOR.options.APPROACH_DOOR.description": ""
+}

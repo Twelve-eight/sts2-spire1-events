@@ -1,0 +1,22 @@
+{
+  "SPIRE1-SPIRE_HEART.title": "高塔之心",
+  "SPIRE1-SPIRE_HEART.pages.INITIAL.description": "砰咚……砰咚……砰咚……整个房间里弥漫着脉动的恐惧……这就是高塔的心脏吗？这一切邪恶的源头？",
+  "SPIRE1-SPIRE_HEART.pages.INITIAL.options.CONTINUE.title": "继续",
+  "SPIRE1-SPIRE_HEART.pages.INITIAL.options.CONTINUE.description": "",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_BLADE.description": "你握紧你的长刀……",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_DAGGERS.description": "你握住你的匕首……",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_CORE.description": "你将你的核心充能到极限……",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_STAFF.description": "你将神圣能量注入你的长杖……",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_OTHER.description": "你准备发起攻击……",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE.options.ATTACK.title": "攻击",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE.options.ATTACK.description": "？？？",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_2.description": "你造成了 !HeartScore! 点伤害！心脏扭动着流下了血……但最后却依然在跳动。难道连你最强的攻击也还是不够吗？",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_2.options.CONTINUE_AFTER_ATTACK.title": "继续",
+  "SPIRE1-SPIRE_HEART.pages.MIDDLE_2.options.CONTINUE_AFTER_ATTACK.description": "",
+  "SPIRE1-SPIRE_HEART.pages.DEATH.description": "你自问：\"我之前曾来过这里吗？\"你觉得自己对心脏总共曾造成过 !HeartPersonalTotal! 点伤害。心跳声越来越响了，你的意识逐渐消散……",
+  "SPIRE1-SPIRE_HEART.pages.DEATH.options.SLEEP.title": "睡眠",
+  "SPIRE1-SPIRE_HEART.pages.DEATH.options.SLEEP.description": "",
+  "SPIRE1-SPIRE_HEART.pages.DOOR.description": "你自问：\"我之前曾来过这里吗？\"心跳声越来越响，你感觉到自己的意识逐渐开始消散……但瞬间一股能量从你体内深处迸发而出，让你一个激灵清醒了过来。心脏朝上方逃跑了！在心脏原先在的位置，出现了一扇巨大的门。",
+  "SPIRE1-SPIRE_HEART.pages.DOOR.options.APPROACH_DOOR.title": "走向门前",
+  "SPIRE1-SPIRE_HEART.pages.DOOR.options.APPROACH_DOOR.description": ""
+}

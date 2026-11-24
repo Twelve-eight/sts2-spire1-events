@@ -1,0 +1,20 @@
+{
+  "SPIRE1-NOTE_FOR_YOURSELF.startContextChanged.title": "Character selection changed",
+  "SPIRE1-NOTE_FOR_YOURSELF.startContextChanged.body": "Character selection changed while this run was being prepared. Embarking has been cancelled. Go back and select a character again. Your original save has not been overwritten.",
+  "SPIRE1-NOTE_FOR_YOURSELF.title": "A Note For Yourself",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.INITIAL.description": "You spot a loose brick within a pillar that catches your eye.",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.INITIAL.options.CONTINUE.title": "[Continue]",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.INITIAL.options.CONTINUE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.description": "You find a folded note and a card inside. It reads, \"The Heart awaits.\" This is your handwriting.",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.TAKE_AND_GIVE.title": "[Take and Give] Receive {Card} and store a card.",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.TAKE_AND_GIVE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.IGNORE.title": "[Ignore]",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.CHOOSE.options.IGNORE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.DONE.description": "What is going on?",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.UNAVAILABLE.description": "The card in the note cannot be exchanged right now. It remains where it was.",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.UNAVAILABLE.options.LEAVE.title": "[Leave]",
+  "SPIRE1-NOTE_FOR_YOURSELF.pages.UNAVAILABLE.options.LEAVE.description": "",
+  "SPIRE1-NOTE_FOR_YOURSELF.selectionScreenPrompt": "Choose a card to store.",
+  "SPIRE1-NOTE_FOR_YOURSELF.newRunBlocked.title": "Note save not yet confirmed",
+  "SPIRE1-NOTE_FOR_YOURSELF.newRunBlocked.body": "The previous note exchange cannot yet be confirmed. Continue the original run to recover it. If another player was involved, have that player reconnect to confirm the exchange. Your original save is preserved; you can go back or try again later."
+}

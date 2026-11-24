@@ -1,0 +1,31 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1" InitialTargets="CheckDependencyPaths">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Spire1Events</RootNamespace>
+    <AssemblyName>Spire1Events</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Publicize>True</Publicize>
+    <GodotDisabledSourceGenerators>GodotPluginsInitializer</GodotDisabledSourceGenerators>
+    <NoWarn>$(NoWarn);MSB3270</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="All" />
+    <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.8" PrivateAssets="All" />
+    <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.2.1" PrivateAssets="All" />
+    <Publicize Include="sts2" IncludeVirtualMembers="false" IncludeCompilerGeneratedMembers="false" />
+    <AdditionalFiles Include="Spire1Events/localization/**/events.json;Spire1Events/localization/**/cards.json;Spire1Events/localization/**/relics.json;Spire1Events/localization/**/powers.json;Spire1Events/localization/**/settings_ui.json" />
+  </ItemGroup>
+  <Target Name="CheckDependencyPaths">
+    <Error Condition="'$(Sts2DataDir)' == '' Or !Exists('$(Sts2DataDir)/sts2.dll') Or !Exists('$(Sts2DataDir)/0Harmony.dll')"
+           Text="Set Sts2DataDir explicitly to the current 0.113.1 data directory containing sts2.dll and 0Harmony.dll; no game-path discovery or deployment is performed." />
+  </Target>
+</Project>

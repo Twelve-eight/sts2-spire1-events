@@ -1,0 +1,14 @@
+.godot/
+bin/
+obj/
+.nuget/
+.dotnethome/
+.tmp/
+workshop/content/
+*.dll
+*.pck
+*.pdb
+*.sha256
+mod/Spire1Events/images/
+mod/Spire1Events/imported/
+mod/Spire1Events/audio/

@@ -1,0 +1,5 @@
+{
+  "SPIRE1EVENTS-ENABLE_EVENTS_NEXT_RUN.title": "Enable events in the next run",
+  "SPIRE1EVENTS-ENABLE_EVENTS_NEXT_RUN.hover.title": "Enable events in the next run",
+  "SPIRE1EVENTS-ENABLE_EVENTS_NEXT_RUN.hover.desc": "Enabled by default. Changes apply to runs started afterwards. Existing runs keep their event pools and the setting captured when they began."
+}

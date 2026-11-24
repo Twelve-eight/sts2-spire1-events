@@ -1,0 +1,5 @@
+{
+  "SPIRE1EVENTS-ENABLE_EVENTS_NEXT_RUN.title": "在下一局启用事件",
+  "SPIRE1EVENTS-ENABLE_EVENTS_NEXT_RUN.hover.title": "在下一局启用事件",
+  "SPIRE1EVENTS-ENABLE_EVENTS_NEXT_RUN.hover.desc": "默认开启。更改只影响此后开始的新局；进行中的对局保留原有事件池及开局时的设置。"
+}
