@@ -84,7 +84,7 @@ internal static class NoteLoadProvenance
         internal required string Path;
         internal required bool Multiplayer;
         internal ReadScope? Previous;
-        internal SerializableRun? Parsed;
+        internal ParseAttempt? Attempt;
         internal string? Sha256;
         internal string? ParsedPath;
     }
@@ -94,6 +94,7 @@ internal static class NoteLoadProvenance
         internal required ReadScope Scope;
         internal required string Sha256;
         internal required string ParsedPath;
+        internal required string Content;
     }
 
     private sealed class StateBinding
@@ -200,11 +201,18 @@ internal static class NoteLoadProvenance
     {
         Current.Value = scope.Previous;
         if (result.Status != ReadSaveStatus.Success || result.SaveData == null ||
-            !ReferenceEquals(result.SaveData, scope.Parsed) || scope.Sha256 == null || scope.ParsedPath == null ||
+            scope.Attempt == null || scope.Sha256 == null || scope.ParsedPath == null ||
             SaveManager.Instance.CurrentProfileId != scope.ProfileId)
             return;
         try
         {
+            ReadSaveResult<SerializableRun> recheck = JsonSerializationUtility.FromJson<SerializableRun>(scope.Attempt.Content);
+            if (recheck.Status != ReadSaveStatus.Success || recheck.SaveData == null ||
+                !string.Equals(FingerprintSave(recheck.SaveData), FingerprintSave(result.SaveData), StringComparison.Ordinal))
+            {
+                MainFile.Logger.Error($"Note source provenance verification rejected mismatch between disk bytes ({scope.ParsedPath}) and loaded run.");
+                return;
+            }
             var decks = result.SaveData.Players.ToDictionary(player => player.NetId,
                 player => NoteRunReceipt.DeckHash(player.Deck));
             var proof = new Proof
@@ -229,12 +237,29 @@ internal static class NoteLoadProvenance
         }
     }
 
-    private static ParseAttempt? BeginParse(ISaveStore store, string filePath, string content)
+    private static void CaptureStoreRead(ISaveStore store, string filePath, string? content)
     {
         ReadScope? scope = Current.Value;
-        if (scope == null || !ReferenceEquals(scope.Store, store) ||
-            (filePath != scope.Path && filePath != scope.Path + ".backup"))
-            return null;
+        if (scope == null || string.IsNullOrEmpty(content))
+            return;
+        bool storeMatches = ReferenceEquals(scope.Store, store) ||
+            (scope.Store is CloudSaveStore cloud && ReferenceEquals(cloud.LocalStore, store));
+        if (!storeMatches || (filePath != scope.Path && filePath != scope.Path + ".backup"))
+            return;
+        if (scope.Attempt != null && scope.Attempt.ParsedPath == filePath &&
+            string.Equals(scope.Attempt.Content, content, StringComparison.Ordinal))
+            return;
+        ParseAttempt? attempt = BeginParse(scope, scope.Store, filePath, content);
+        if (attempt != null)
+        {
+            scope.Attempt = attempt;
+            scope.ParsedPath = attempt.ParsedPath;
+            scope.Sha256 = attempt.Sha256;
+        }
+    }
+
+    private static ParseAttempt? BeginParse(ReadScope scope, ISaveStore store, string filePath, string content)
+    {
         try
         {
             string physical = store.GetFullPath(filePath);
@@ -250,7 +275,7 @@ internal static class NoteLoadProvenance
             using var reader = new StreamReader(stream, new UTF8Encoding(false, true), false, 32768, leaveOpen: false);
             if (!string.Equals(reader.ReadToEnd(), content, StringComparison.Ordinal))
                 return null;
-            return new ParseAttempt { Scope = scope, Sha256 = sha256, ParsedPath = filePath };
+            return new ParseAttempt { Scope = scope, Sha256 = sha256, ParsedPath = filePath, Content = content };
         }
         catch (Exception ex)
         {
@@ -285,22 +310,18 @@ internal static class NoteLoadProvenance
         }
     }
 
-    [HarmonyPatch]
-    private static class CaptureActualParse
+    [HarmonyPatch(typeof(GodotFileIo), nameof(GodotFileIo.ReadFile))]
+    private static class CaptureGodotFileIoRead
     {
-        private static MethodBase TargetMethod() => AccessTools.Method(typeof(MigrationManager), "LoadWithAggressiveRecovery")
-            .MakeGenericMethod(typeof(SerializableRun));
-        private static void Prefix(ISaveStore ____saveStore, string filePath, string content, out ParseAttempt? __state) =>
-            __state = BeginParse(____saveStore, filePath, content);
-        private static void Postfix(ParseAttempt? __state, ReadSaveResult<SerializableRun> __result)
-        {
-            if (__state != null && __result.Status == ReadSaveStatus.Success && __result.SaveData != null)
-            {
-                __state.Scope.Parsed = __result.SaveData;
-                __state.Scope.Sha256 = __state.Sha256;
-                __state.Scope.ParsedPath = __state.ParsedPath;
-            }
-        }
+        private static void Postfix(GodotFileIo __instance, string path, string? __result) =>
+            CaptureStoreRead(__instance, path, __result);
+    }
+
+    [HarmonyPatch(typeof(CloudSaveStore), nameof(CloudSaveStore.ReadFile))]
+    private static class CaptureCloudSaveStoreRead
+    {
+        private static void Postfix(CloudSaveStore __instance, string path, string? __result) =>
+            CaptureStoreRead(__instance, path, __result);
     }
 
     [HarmonyPatch(typeof(RunState), nameof(RunState.FromSerializable))]
