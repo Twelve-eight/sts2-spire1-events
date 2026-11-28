@@ -1,7 +1,7 @@
 {
   "id": "Spire1Events",
   "name": "一代事件",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Twelve-eight",
   "description": "Six standalone first-game events (Addict, Back to Basics, Drug Dealer, Face Trader, Fountain of Curse Removal, Note for Yourself) with their rewards and Chinese/English localization. The Act III Spire Heart event, key check and Act IV entry are provided separately by Act4Heart; this mod does not implement a second Heart event. Face Trader is enabled only when the five Spire1 face relics are registered and allowed; Spire1 is not a hard dependency.",
   "min_game_version": "0.113.0",

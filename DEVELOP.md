@@ -1,5 +1,7 @@
 # Spire1Events 开发合同
 
+> 2026-11-28 宿主基线补充：`v1.0.1` 已针对游戏宿主 **`v0.114.0`**（`sts2.dll` MVID `5ea39e07-070b-4c4e-a0a4-4ba0e29ff9a5`）重新执行 Release 编译与隔离启动核验；`min_game_version` 维持 `0.113.0`（兼容 `v0.113.0–v0.114.0`）。下文原 `0.113.1` 字段保留作为历史设计合同与旧证据归属。
+
 ## 2026-11-17 用户澄清：七个具体事件，SpireHeart由 Act4Heart 提供
 
 本工程的具体事件清单共七项：`Addict`、`BackToBasics`、`DrugDealer`、`FaceTrader`、`FountainOfCurseRemoval`、`NoteForYourself`、`SpireHeart`。前六个由本模组实现；第七项 `SpireHeart` 是第三幕末的心脏事件/钥匙检定入口，由用户已有的 Act4Heart 提供。本模组不实现第二份 Heart 事件，不重写三钥匙计数、钥匙门、第四幕入口或 Act4Heart 的同步与配置。
