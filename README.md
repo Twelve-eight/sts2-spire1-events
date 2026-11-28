@@ -25,13 +25,15 @@
 ## 安装 / Installation
 
 - **创意工坊**：订阅 [一代事件 (Spire1Events)](https://steamcommunity.com/sharedfiles/filedetails/?id=3846650436) 与 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。
-- **手动安装**：从本仓库 [Releases](https://github.com/Twelve-eight/sts2-spire1-events/releases) 下载压缩包，解压至 `<Slay the Spire 2>/mods/`，得到 `mods/Spire1Events/{Spire1Events.dll,Spire1Events.pck,Spire1Events.json}`（勿与工坊版同时启用）。
+- **手动安装**：从本仓库 [Releases](https://github.com/Twelve-eight/sts2-spire1-events/releases) 下载压缩包（**已内置完整可用的 `Spire1Events.pck` 资源包**），解压至 `<Slay the Spire 2>/mods/`，得到 `mods/Spire1Events/{Spire1Events.dll,Spire1Events.pck,Spire1Events.json}`（**请勿**同时启用工坊版与手动本地版）。
 
 ## 从源码构建 / Building from source
+
+前置要求：**.NET 9 SDK** 与已安装的《杀戮尖塔 2》。本工程仅只读引用 `Sts2DataDir`，不会自动写入游戏 `mods/` 目录。
 
 ```bash
 dotnet build mod/Spire1Events.csproj -c Release \
   -p:Sts2DataDir="<path-to-Slay-the-Spire-2>/data_sts2_windows_x86_64"
 ```
 
-注：公开源码仓不包含原版一代美术素材，PCK 导出流程与完整开发合同见 [DEVELOP.md](DEVELOP.md)。
+编译产物位于 `mod/.godot/mono/temp/bin/Release/Spire1Events.dll`。公开源码仓不包含原版一代美术素材，PCK 导出流程与完整开发契约见 [DEVELOP.md](DEVELOP.md)。
