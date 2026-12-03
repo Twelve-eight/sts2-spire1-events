@@ -1,6 +1,6 @@
 # Spire1Events 开发合同
 
-> 2026-11-28 宿主基线补充：`v1.0.1` 已针对游戏宿主 **`v0.114.0`**（`sts2.dll` MVID `5ea39e07-070b-4c4e-a0a4-4ba0e29ff9a5`）重新执行 Release 编译与隔离启动核验；`min_game_version` 维持 `0.113.0`（兼容 `v0.113.0–v0.114.0`）。下文原 `0.113.1` 字段保留作为历史设计合同与旧证据归属。
+> 2026-12-02 宿主基线补充：`v1.0.2` 已针对游戏宿主 **`v0.114.0`**（`sts2.dll` MVID `5ea39e07-070b-4c4e-a0a4-4ba0e29ff9a5`）重新编译；`NoteCardCodec` 与 `NoteWideCard` 现允许在跨局纸条槽解码作用域内忽略由增删其他模组引入的默认零值 `SavedSpireField` 与默认零/空值 `save_dict_*` 差异（同时对当前模型已有 C# 属性、非默认属性、未知卡/附魔与嵌套卡丢失保持 fail-closed，联机收包校验维持严格逐字节等价），并同步规范化嵌套 `SerializableCard` 与 `NoteForYourself.ContinueCore` 的 `offer.CardJson`。`min_game_version` 维持 `0.113.0`（沿用旧版本声明，**未在低于 `v0.114.0` 的旧宿主运行期实测 `[U]`**）。正文已统一至当前 `v0.114.0` 宿主基线，历史 `0.113.1` 构建命令路径仅标注为归档历史合同。
 
 ## 2026-11-17 用户澄清：七个具体事件，SpireHeart由 Act4Heart 提供
 
@@ -17,7 +17,7 @@
 - 唯一新生产入口为 `tools/Export-Spire1EventsResources.ps1`：主会话传 `-EngineExe`（当前已核 `MegaDot_v4.5.1-stable_mono_win64_console.exe`）与全新 `-WorkRoot`；从 canonical `mod/` 按精确白名单复制到 `WorkRoot/project`，按规则排除 Heart/场景/片段/C#/`.godot`/构建产物，未知资源直接失败；`APPDATA`、`LOCALAPPDATA`、`TEMP`、`TMP`、`USERPROFILE` 等隔离在 WorkRoot；只执行一次 import 和一次 `--export-pack BasicExport`，按退出码判失败且不重试；不构建游戏/模组 C#（脚本只用 `Add-Type` 编译一个局部进程 helper）、不发布、不部署、不启动游戏。缺失 export templates 或 .NET SDK 时只报真实需求，不使用快速 packer 回退。
 - PCK 负控/正控：同一脚本的 PCK 目录读取器要求包内没有 Heart 场景/原图/导入 `.ctex`/音频/片段或 C#/二进制，并要求 post-import `.import` 的 `dest_files` 与语言 JSON 全部在包内；期望集合由当前 stage 派生，不写死数量。已知正控在独立 control WorkRoot 复回真实 Heart 图片、音频和 `eng/events-heart.json`，另加 `heart-sentinel.json`；实际 `-VerifyPckOnly` 已因六个具名条目返回 exit 1，干净生产包返回 exit 0，另一独立读取器得到相同结论。该控制不包含旧场景或 Spine 全闭包，也不进入生产或发布。导出回执中的 `RuntimeValidated` 仍为 `false`；后续单独的原生资源消费只验证纹理解码、音频时长元数据与 JSON 字节，不证明游戏加载或画面。
 
-本工程是独立的一代事件模组，当前构建/验收宿主为 Slay the Spire 2 **0.113.1**，唯一硬依赖为 BaseLib 3.4.8。不引用 Spire1、Forms、Watcher、AFTP 或 Act4Heart 程序集。当前交付清单有七个具体事件：前六个走普通事件池，`SpireHeart` 不进入普通事件池，由 Act4Heart 提供。本包保留 `Spire1Events.Events.SpireHeart` 仅供旧档解析，不再交付自有 `HeartEnding` 或第二套钥匙、转幕、结局协议；不得新增别名/shim或第二个兼容包。事件、JAX 和 MutagenicStrength 保留已有 `SPIRE1-*` ModelId；失力状态保留 `SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER`。两包同装时必须使用不重复接管 Act4Heart 的版本。
+本工程是独立的一代事件模组，当前构建/验收宿主为 Slay the Spire 2 **`v0.114.0`**（与顶栏基线及 `mod/Spire1Events.csproj` 一致；历史设计合同基线曾为 `0.113.1`），唯一硬依赖为 BaseLib 3.4.8。不引用 Spire1、Forms、Watcher、AFTP 或 Act4Heart 程序集。当前交付清单有七个具体事件：前六个走普通事件池，`SpireHeart` 不进入普通事件池，由 Act4Heart 提供。本包保留 `Spire1Events.Events.SpireHeart` 仅供旧档解析，不再交付自有 `HeartEnding` 或第二套钥匙、转幕、结局协议；不得新增别名/shim或第二个兼容包。事件、JAX 和 MutagenicStrength 保留已有 `SPIRE1-*` ModelId；失力状态保留 `SPIRE1_EVENTS-MUTAGENIC_STRENGTH_LOSS_POWER`。两包同装时必须使用不重复接管 Act4Heart 的版本。
 
 普通事件默认开启。`EnableEventsNextRun` 只影响之后开始的新局；模型始终注册以供旧档解析。旧配置项 `EnableLegacyEndingNextRun` 已移除；旧存档的 `EventRunSnapshot.LegacyEndingEnabled` 保存字段与捕获值保留，但不再驱动运行时，新局固定记录 `false`。普通事件开关在新局开始时锁存，随存档保存，并在多人新局使用房主设置。无 Spire1 时，除可选的 FaceTrader 五脸整合外，其余五个普通事件不依赖该包；**FaceTrader 的换脸内容是可选整合**，必须有当前 Spire1 注册的五个精确遗物 ID，且它们均通过该局遗物门控，事件才有资格出现。缺任一脸不会假发 Circlet；仅玩家已持有全部五脸时才用 Circlet 收尾。第三幕末 `SpireHeart`、三钥匙检定和第四幕入口由 Act4Heart 管理，不由本模组开关控制。
 
@@ -46,13 +46,13 @@
 
 ## 构建约束
 
-工程不自动查找游戏安装，也没有复制到 mods 目录的构建目标。必须显式提供含当前 **0.113.1** `sts2.dll` 和 `0Harmony.dll` 的 `Sts2DataDir`；无法解析时立即失败。`Alchyr.Sts2.BaseLib` 固定 3.4.8、`Alchyr.Sts2.ModAnalyzers` 固定 0.2.1。Godot SDK 固定 4.5.1；不要因旧 0.113.0 build/consumer 通过而复用其宿主引用或 DLL。
+工程不自动查找游戏安装，也没有复制到 mods 目录的构建目标。必须显式提供含当前 **`v0.114.0`** `sts2.dll` 和 `0Harmony.dll` 的 `Sts2DataDir`（见顶栏基线与 `mod/Spire1Events.csproj`）；无法解析时立即失败。`Alchyr.Sts2.BaseLib` 固定 3.4.8、`Alchyr.Sts2.ModAnalyzers` 固定 0.2.1。Godot SDK 固定 4.5.1；不要因旧 `0.113.0` / `0.113.1` build/consumer 通过而复用其宿主引用或 DLL。
 
-最短当前宿主编译方案（Main/独立执行票执行，本实施票未运行）：从只读当前安装或其已核实副本取 `Sts2DataDir`，在独占 G 目录使用已准备的隔离离线 feed/packages 与 TEMP/TMP/CLI/NuGet 环境，执行下列**仅编译**命令。先创建目录并核对当前 `release_info.json` 与具名 DLL 身份，不复制整个安装，不使用共享 AppData，不启动 Godot/游戏。
+最短当前 `v0.114.0` 宿主仅编译方案（由 Main/独立执行票运行；下方注释保留历史 `0.113.1` 归档合同路径以供追溯）：从只读当前安装或其已核实副本取 `Sts2DataDir`，在独占 G 目录使用已准备的隔离离线 feed/packages 与 TEMP/TMP/CLI/NuGet 环境，执行下列**仅编译**命令。先创建目录并核对当前 `release_info.json` 与具名 DLL 身份，不复制整个安装，不使用共享 AppData，不启动 Godot/游戏。
 
 ```powershell
 $root = 'G:/omp works/Sts/sts2-spire1-events'
-$work = 'G:/tmp/sts2-113-20261116/events-package-playable/current1131-build-01'
+$work = 'G:/tmp/sts2-114-build/events-package-playable' # 归档历史 0.113.1 合同原示例路径：G:/tmp/sts2-113-20261116/events-package-playable/current1131-build-01
 $data = 'G:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64'
 # 由执行票预先建立 $work 及其隔离环境/离线依赖；不在本命令中安装或部署。
 dotnet build "$root/mod/Spire1Events.csproj" -c Release -m:1 -nr:false `
@@ -67,6 +67,6 @@ dotnet build "$root/mod/Spire1Events.csproj" -c Release -m:1 -nr:false `
 
 ## 交付验证
 
-主会话负责当前 0.113.1 编译和真实消费者验证：检查新旧程序集的模型身份唯一性及 AssemblyRef；以 0/1/2 幕的原版与 AFTP 自定义幕核对事件路由，特别确认两包共存时 FaceTrader/Fountain 不被 Spire1 纯净性过滤误删；对开关开/关、运行中修改、旧档/新档及多人主客设置不一致分别检查实际池和 RNG。还需验证普通事件开关的保存/恢复/规范化、重入及异常时作用域复原；测试六个普通事件的完整分支、五脸获取后的消费、纸条跨局跨模式恢复。普通事件肖像和奖励图必须用实际宿主加载并经画面核验。七项清单中的 `SpireHeart` 由 Act4Heart 提供；本模组的退役实现须验证旧 ID 解析、旧标记值原样往返、旧配置键处理、五个宿主拒绝路径（四个 override）、普通事件正控与实际补丁清单。资源包导出/独立清单及原生资源消费是单独证据，不替代这些 C# 行为或 Act4Heart 共存。固定 0.113.0 的旧 PASS 只保留原有证据范围，不转授当前宿主或完整玩家路径。
+主会话负责当前 **`v0.114.0`** 编译和真实消费者验证：检查新旧程序集的模型身份唯一性及 AssemblyRef；以 0/1/2 幕的原版与 AFTP 自定义幕核对事件路由，特别确认两包共存时 FaceTrader/Fountain 不被 Spire1 纯净性过滤误删；对开关开/关、运行中修改、旧档/新档及多人主客设置不一致分别检查实际池和 RNG。还需验证普通事件开关的保存/恢复/规范化、重入及异常时作用域复原；测试六个普通事件的完整分支、五脸获取后的消费、纸条跨局跨模式恢复。普通事件肖像和奖励图必须用实际宿主加载并经画面核验。七项清单中的 `SpireHeart` 由 Act4Heart 提供；本模组的退役实现须验证旧 ID 解析、旧标记值原样往返、旧配置键处理、五个宿主拒绝路径（四个 override）、普通事件正控与实际补丁清单。资源包导出/独立清单及原生资源消费是单独证据，不替代这些 C# 行为或 Act4Heart 共存。固定 `0.113.0` / `0.113.1` 的历史 PASS 只保留原有证据范围，不转授当前 `v0.114.0` 宿主或完整玩家路径。
 
 本文件描述交付合同，不代表构建、PCK、游戏或多人测试已经通过。

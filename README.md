@@ -4,7 +4,7 @@
 
 > **English**: Six standalone *Slay the Spire 1* classic events ported to *Slay the Spire 2* with full Chinese/English localization, usable independently of the Spire1 character mod.
 
-- **Current Version**: `1.0.1`（rebuilt & verified against Slay the Spire 2 **`v0.114.0`**, `min_game_version: 0.113.0`）
+- **Current Version**: `1.0.2`（built & verified against Slay the Spire 2 **`v0.114.0`**; `min_game_version: 0.113.0` is carried over from earlier releases and **has not been runtime-verified on pre-`0.114.0` hosts (`[U]`)** — players on older game builds should upgrade to `v0.114.0` if load issues occur; fixes *Note for Yourself* falsely reporting unavailable when other mods with default `SavedSpireField` / `save_dict_*` card properties are added or removed）
 - **Steam Workshop**: [3846650436](https://steamcommunity.com/sharedfiles/filedetails/?id=3846650436)
 - **Dependency**: [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) `>= 3.4.8`
 - **Optional Companions**:
@@ -17,10 +17,10 @@
 - **返璞归真（Back to Basics）**：移除 1 张卡牌或升级全部基础打击与防御。
 - **药贩子（Drug Dealer）**：获取 `J.A.X.`、变化 2 张牌或获取遗物 `Mutagenic Strength`（突变力量）。
 - **祛咒之泉（Fountain of Curse Removal）**：牌组含可移除诅咒时移除全部可移除诅咒。
-- **写给自己的便条（Note for Yourself）**：使用独立便条存档槽跨局保存并交换一张卡牌。
+- **留给自己的讯息（Note for Yourself）**：使用独立便条存档槽跨局保存并交换一张卡牌。
 - **变脸商人（Face Trader）**：仅当检测到 Spire1 五件面具遗物已注册且允许时出现，否则自动隐藏。
 
-> 说明：源码中保留的 `SPIRE1-SPIRE_HEART` 仅作旧档模型 ID 解析退役占位（`autoAdd: false`），不进入事件池，亦不替代 Act 4 Heart。
+> 说明 / Note：源码中保留的 `SPIRE1-SPIRE_HEART` 仅作旧档模型 ID 解析退役占位（`autoAdd: false`），不进入事件池，亦不替代 Act 4 Heart。**安装本模组（`Spire1Events`）时，停留在旧版 `SpireHeart` 房间的历史存档无法恢复**（进入/恢复会按退役契约显式拒绝，请勿尝试读档继续该旧房间）。With `Spire1Events` installed, legacy saves parked inside an old `SpireHeart` room cannot be resumed (the retired placeholder intentionally fails closed).
 
 ## 安装 / Installation
 

@@ -25,14 +25,34 @@ namespace Spire1Events.Persistence;
 /// </summary>
 internal static class NoteWideCard
 {
-    private const string Key = "Spire1Events.NoteCardWireImage.v1";
+    internal const string Key = "Spire1Events.NoteCardWireImage.v1";
     private const string Marker = "Spire1Events.NoteCardMarker.v1";
     private const string Prefix = "Spire1Events.NoteCardImage.v1:";
     private const int MaxImageBytes = 256 * 1024;
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
     private static readonly ConditionalWeakTable<CardModel, Tag> Marked = new();
     private static readonly ConditionalWeakTable<SerializableCard, object> SerializationLocks = new();
+    [ThreadStatic] private static int _tolerantNoteSlotDecodeDepth;
     private static bool _initialized;
+
+    internal static IDisposable AllowTolerantNoteSlotDecode()
+    {
+        _tolerantNoteSlotDecodeDepth++;
+        return new TolerantNoteSlotDecodeScope();
+    }
+
+    private sealed class TolerantNoteSlotDecodeScope : IDisposable
+    {
+        private bool _disposed;
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+            _disposed = true;
+            _tolerantNoteSlotDecodeDepth--;
+        }
+    }
 
     private sealed class Tag
     {
@@ -163,6 +183,23 @@ internal static class NoteWideCard
                         return true;
             }
         return false;
+    }
+
+    internal static bool TryReadPayload(string payload, out string body)
+    {
+        body = string.Empty;
+        if (!payload.StartsWith(Prefix, StringComparison.Ordinal))
+            return false;
+        int digestStart = Prefix.Length;
+        int bodyStart = digestStart + 65;
+        if (payload.Length <= bodyStart || payload[digestStart + 64] != ':')
+            return false;
+        string candidate = payload.Substring(bodyStart);
+        string digest = Convert.ToHexString(SHA256.HashData(StrictUtf8.GetBytes(candidate)));
+        if (!string.Equals(payload.Substring(digestStart, 64), digest, StringComparison.Ordinal))
+            return false;
+        body = candidate;
+        return true;
     }
 
     private static string ReadPayload(string payload)
@@ -369,7 +406,11 @@ internal static class NoteWideCard
             string expected = tag.ExpectedImage;
             tag.ExpectedImage = null;
             SerializableCard restored = Normalize(__result.ToSerializable(), allowMarker: false, out _);
-            if (!Equivalent(expected, Serialize(restored)))
+            string restoredJson = Serialize(restored);
+            bool equivalent = _tolerantNoteSlotDecodeDepth > 0
+                ? NoteCardCodec.AreSerializedCardsEquivalent(expected, restoredJson, saved: null, owner: null)
+                : Equivalent(expected, restoredJson);
+            if (!equivalent)
                 throw new InvalidDataException("The note card cannot restore all of its saved properties.");
         }
     }

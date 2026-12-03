@@ -213,7 +213,16 @@ public sealed class NoteForYourself : LegacyEvent
                     cardJson = NoteCardCodec.Serialize(initial);
                     initial.Owner = null!;
                 }
-                _ = NoteCardCodec.Deserialize(cardJson, Owner);
+                CardModel offered = NoteCardCodec.Deserialize(cardJson, Owner);
+                offered.Owner = Owner;
+                try
+                {
+                    cardJson = NoteCardCodec.Serialize(offered);
+                }
+                finally
+                {
+                    offered.Owner = null!;
+                }
                 offer.Available = true;
                 offer.TransactionId = Guid.NewGuid();
                 offer.CardJson = cardJson;
